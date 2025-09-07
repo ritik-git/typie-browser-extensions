@@ -1,0 +1,35 @@
+import { TextField, TypieConfig } from '../types';
+export declare class TypieWidget {
+    private textField;
+    private config;
+    private button;
+    private popup;
+    private wordSuggestions;
+    private isPopupOpen;
+    private debounceTimer;
+    constructor(textField: TextField, config: TypieConfig);
+    private createButton;
+    private positionButton;
+    private attachEventListeners;
+    private handleTextInput;
+    private handleSelectionChange;
+    private showWordSuggestions;
+    private getText;
+    private getCursorPosition;
+    private getCurrentWord;
+    private displayWordSuggestions;
+    private positionWordSuggestions;
+    private hideWordSuggestions;
+    private replaceCurrentWord;
+    private setText;
+    private togglePopup;
+    private openPopup;
+    private positionPopup;
+    private loadSuggestions;
+    private showSuggestions;
+    private showError;
+    private useSuggestion;
+    private closePopup;
+    updateConfig(newConfig: TypieConfig): void;
+    destroy(): void;
+}

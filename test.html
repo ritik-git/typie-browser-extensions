@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typie Extension Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .instructions {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 32px;
+        }
+        .instructions h3 {
+            margin: 0 0 8px 0;
+            color: #1e40af;
+        }
+        .instructions p {
+            margin: 0;
+            color: #1e40af;
+            font-size: 14px;
+        }
+        .test-section {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .test-section h3 {
+            margin: 0 0 16px 0;
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Typie Extension Test Page</h1>
+        <p class="subtitle">Test the Typie browser extension on various text input fields</p>
+        
+        <div class="instructions">
+            <h3>How to Test</h3>
+            <p>1. Load the Typie extension in Chrome (chrome://extensions/)</p>
+            <p>2. Type in any of the text fields below</p>
+            <p>3. Look for the floating "Typie" button that appears near text fields</p>
+            <p>4. Click the button to get sentence suggestions</p>
+            <p>5. Word suggestions should appear as you type</p>
+        </div>
+
+        <div class="test-section">
+            <h3>Email Composition</h3>
+            <div class="form-group">
+                <label for="to">To:</label>
+                <input type="email" id="to" placeholder="recipient@example.com">
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" placeholder="Email subject">
+            </div>
+            <div class="form-group">
+                <label for="email-body">Message:</label>
+                <textarea id="email-body" placeholder="Type your email message here..."></textarea>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Social Media Post</h3>
+            <div class="form-group">
+                <label for="post">What's on your mind?</label>
+                <textarea id="post" placeholder="Share your thoughts..."></textarea>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Search</h3>
+            <div class="form-group">
+                <label for="search">Search:</label>
+                <input type="search" id="search" placeholder="Search for something...">
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Content Editable Test</h3>
+            <div class="form-group">
+                <label for="editable">Editable Content:</label>
+                <div id="editable" contenteditable="true" style="
+                    min-height: 100px;
+                    padding: 12px;
+                    border: 1px solid #d1d5db;
+                    border-radius: 8px;
+                    background: white;
+                ">Click here and start typing...</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h3>Multiple Text Areas</h3>
+            <div class="form-group">
+                <label for="textarea1">Text Area 1:</label>
+                <textarea id="textarea1" placeholder="First text area..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="textarea2">Text Area 2:</label>
+                <textarea id="textarea2" placeholder="Second text area..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some sample text to help with testing
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailBody = document.getElementById('email-body');
+            if (emailBody) {
+                emailBody.value = 'Hi there,\n\nI hope this email finds you well. I wanted to reach out regarding our upcoming meeting.\n\nBest regards';
+            }
+            
+            const post = document.getElementById('post');
+            if (post) {
+                post.value = 'Just had an amazing day at the beach! The weather was perfect and the waves were incredible. #beachday #summer';
+            }
+        });
+    </script>
+</body>
+</html>

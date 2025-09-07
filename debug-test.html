@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+    <style>
+        body { padding: 20px; font-family: Arial, sans-serif; }
+        input, textarea { 
+            width: 300px; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+        }
+        .debug { 
+            background: #f0f0f0; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Typie Debug Test</h1>
+    
+    <div class="debug">
+        <h3>Debug Info:</h3>
+        <p>Check the console (F12) for Typie messages</p>
+        <p>Look for floating "Typie" button near text fields</p>
+    </div>
+
+    <div>
+        <label>Text Input:</label><br>
+        <input type="text" id="text-input" placeholder="Type here...">
+    </div>
+
+    <div>
+        <label>Email Input:</label><br>
+        <input type="email" id="email-input" placeholder="email@example.com">
+    </div>
+
+    <div>
+        <label>Textarea:</label><br>
+        <textarea id="textarea-input" placeholder="Type a message..."></textarea>
+    </div>
+
+    <div>
+        <label>Content Editable:</label><br>
+        <div contenteditable="true" id="editable-input" style="
+            width: 300px;
+            min-height: 50px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: white;
+        ">Click and type here...</div>
+    </div>
+
+    <script>
+        // Add some debug logging
+        console.log('Debug test page loaded');
+        
+        // Test if we can detect text fields
+        setTimeout(() => {
+            const inputs = document.querySelectorAll('input, textarea, [contenteditable]');
+            console.log('Found text fields:', inputs.length);
+            inputs.forEach((input, index) => {
+                console.log(`Field ${index}:`, input.tagName, input.type || 'contenteditable');
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
